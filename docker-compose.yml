@@ -1,0 +1,15 @@
+# Local database only. In production the app uses MongoDB Atlas.
+name: campuscart
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongodata:/data/db
+    ports:
+      - "127.0.0.1:27018:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      retries: 20
+volumes:
+  mongodata:

@@ -1,0 +1,12 @@
+.filters { display: grid; gap: .75rem; align-self: start; }
+.search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.more { display: none; gap: .75rem; }
+.more[data-open='true'] { display: grid; }
+.more label { display: grid; gap: .25rem; font-size: .875rem; color: var(--muted); }
+@media (min-width: 640px) { .more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Wide screens have room for a sidebar: the filters are always visible */
+@media (min-width: 1024px) {
+  .toggle { display: none; }
+  .more { display: grid; grid-template-columns: 1fr; }
+  .search { grid-template-columns: 1fr; }
+}

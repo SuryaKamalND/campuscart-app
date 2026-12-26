@@ -1,0 +1,40 @@
+{
+  "name": "campuscart-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusCart API: Express, MongoDB, Socket.IO",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run",
+    "seed": "node scripts/seed.js",
+    "make-admin": "node scripts/makeAdmin.js",
+    "explain": "node scripts/explain.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "google-auth-library": "^11.4.1",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.15",
+    "multer": "^2.5.0",
+    "razorpay": "^2.9.9",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2",
+    "vitest": "^4.1.12"
+  }
+}

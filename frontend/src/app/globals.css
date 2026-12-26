@@ -1,0 +1,38 @@
+/* CONCEPT: Responsive layout. Base styles are for phones; min-width queries add to them. */
+:root {
+  --bg: #faf8f4; --card: #fff; --text: #22261f; --muted: #646a5e; --border: #e3dfd4;
+  --primary: #1f6f4a; --primary-dark: #17563a; --soft: #e6f2ea;
+  --bad: #b3261e; --bad-bg: #fdeeec; --warn: #8a5a00; --warn-bg: #fff3d6;
+  --radius: 12px; --space: 1rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.5; color: var(--text); background: var(--bg); }
+main { max-width: 1200px; margin: 0 auto; padding: var(--space); }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 var(--space); overflow-wrap: anywhere; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+p { overflow-wrap: anywhere; }
+img { max-width: 100%; }
+a { color: var(--primary); }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space); margin-bottom: var(--space); }
+
+/* 16px text: phones don't zoom in. 44px height: easy to hit with a finger. */
+input, select, textarea, .button, button { font: inherit; font-size: 1rem; min-height: 44px; border: 1px solid var(--border); border-radius: 8px; padding: .5rem .75rem; background: #fff; color: var(--text); }
+input, select, textarea { width: 100%; }
+textarea { resize: vertical; }
+[aria-invalid='true'] { border-color: var(--bad); }
+:focus-visible { outline: 3px solid #8cc9a8; outline-offset: 1px; }
+button, .button { cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+button:disabled { opacity: .6; cursor: default; }
+.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.primary:hover:not(:disabled) { background: var(--primary-dark); }
+.danger { color: var(--bad); }
+
+.alert { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: .75rem 1rem; margin: 0 0 var(--space); }
+.badge { display: inline-block; border-radius: 99px; padding: .1rem .6rem; font-size: .8rem; font-weight: 600; background: var(--soft); color: var(--primary-dark); }
+.badge[data-status='reserved'], .badge[data-status='needs_refund'] { background: var(--warn-bg); color: var(--warn); }
+.badge[data-status='sold'], .badge[data-status='removed'], .badge[data-status='failed'] { background: #ececea; color: #55584f; }
+
+@media (min-width: 640px) { :root { --space: 1.25rem; } h1 { font-size: 1.8rem; } }

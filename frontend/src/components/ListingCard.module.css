@@ -1,0 +1,11 @@
+/* minmax(0, 1fr): a long title can't push its column wider than the screen, plain 1fr would allow it */
+.grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .5rem; display: grid; gap: .5rem; align-content: start; justify-items: start; }
+.link { display: grid; width: 100%; color: inherit; text-decoration: none; }
+/* aspect-ratio keeps the space free, so the page doesn't jump when photos load */
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #eee; margin-bottom: .5rem; }
+.price { font-weight: 700; font-size: 1.05rem; }
+.title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link:hover .title { color: var(--primary); }
+@media (min-width: 640px) { .grid { gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

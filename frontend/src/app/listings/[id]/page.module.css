@@ -1,0 +1,6 @@
+.page { display: grid; gap: var(--space); align-items: start; }
+.photos { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.photos img { width: 100%; flex: none; aspect-ratio: 4 / 3; object-fit: contain; background: #efece4; border-radius: var(--radius); scroll-snap-align: start; }
+.price { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.description { white-space: pre-wrap; }
+@media (min-width: 768px) { .page { grid-template-columns: 3fr 2fr; } .photos { display: grid; overflow: visible; } }

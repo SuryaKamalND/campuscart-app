@@ -1,0 +1,7 @@
+.header { background: var(--card); border-bottom: 1px solid var(--border); }
+.nav { max-width: 1200px; margin: 0 auto; padding: .25rem var(--space); display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--primary); }
+.nav .brand { flex-basis: 100%; font-weight: 800; font-size: 1.2rem; color: var(--primary); }
+.logout { border: 0; background: none; padding: 0; font-weight: 400; color: var(--muted); }
+@media (min-width: 640px) { .nav { gap: 0 1.25rem; } .nav .brand { flex-basis: auto; margin-right: auto; } }

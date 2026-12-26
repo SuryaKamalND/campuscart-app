@@ -1,0 +1,22 @@
+/* Phone: the list OR the chat. From 640px: both next to each other. */
+.layout { display: grid; gap: var(--space); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; align-content: start; }
+.list button { width: 100%; display: grid; justify-content: stretch; justify-items: start; text-align: left; font-weight: 400; background: var(--card); }
+.list button[aria-current='true'] { border-color: var(--primary); background: var(--soft); }
+.list span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layout[data-open='true'] .list { display: none; }
+.empty { display: none; }
+.chat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .75rem; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .75rem; height: calc(100dvh - 210px); min-height: 320px; min-width: 0; }
+.top { display: flex; gap: .75rem; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+.messages { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
+.messages li { max-width: 80%; align-self: flex-start; background: #f0eee7; border-radius: 14px; padding: .5rem .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.messages li[data-mine='true'] { align-self: flex-end; background: var(--primary); color: #fff; }
+.messages .end { padding: 0; }
+.send { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+@media (min-width: 640px) {
+  .layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .layout[data-open='true'] .list { display: grid; }
+  .empty { display: block; }
+  .back { display: none; }
+}
+@media (min-width: 1024px) { .layout { grid-template-columns: 320px minmax(0, 1fr); } }
