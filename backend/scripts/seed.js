@@ -1,4 +1,5 @@
 // Fills an EMPTY database with demo data: npm run seed
+import { randomBytes } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 import mongoose from 'mongoose';
 import { hashPassword } from '../src/auth/passwords.js';
@@ -8,7 +9,9 @@ import { Order } from '../src/models/Order.js';
 import { User } from '../src/models/User.js';
 import { saveImage } from '../src/services/imageService.js';
 
-const PASSWORD = 'demo-password'; // for demo accounts on your own computer only
+// This password is public, so it is used only on your own computer. A database on the internet gets a random one.
+const isLocal = ['127.0.0.1', 'localhost'].includes(env.MONGO_URI.split('/')[2]?.split(':')[0]);
+const PASSWORD = isLocal ? 'demo-password' : randomBytes(12).toString('base64url');
 const DAY = 24 * 60 * 60 * 1000;
 
 const ITEMS = [
@@ -58,7 +61,6 @@ function crc32(buffer) {
   return (crc ^ 0xffffffff) >>> 0;
 }
 
-if (env.isProduction) throw new Error('The seed is for development only');
 await mongoose.connect(env.MONGO_URI);
 try {
   if (await User.exists({})) throw new Error('The database is not empty, nothing was changed');

@@ -1,5 +1,10 @@
 // CONCEPT: Frontend deployment
-if (!process.env.API_URL) throw new Error('API_URL is missing. See .env.example');
+// A wrong address stops the build here instead of breaking the live site.
+for (const name of ['API_URL', 'NEXT_PUBLIC_SOCKET_URL']) {
+  if (!/^https?:\/\/[^/\s]+$/.test(process.env[name] ?? '')) {
+    throw new Error(`${name} must look like https://example.com, without a slash at the end. See .env.example`);
+  }
+}
 
 export default {
   poweredByHeader: false,

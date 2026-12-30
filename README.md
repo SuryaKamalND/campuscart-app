@@ -8,7 +8,7 @@ Docs: [PRD.md](PRD.md) · [HLD.md](HLD.md) · [LLD.md](LLD.md) · [CONCEPTS.md](
 
 ## Run it
 
-You need Node.js 22 or newer and Docker.
+You need Node.js 24 and Docker. Newer Node versions also work, npm only shows a warning.
 
 ```bash
 docker compose up -d --wait         # MongoDB on port 27018
@@ -27,7 +27,7 @@ npm run dev                         # http://localhost:3000
 
 The seed prints two demo logins. To make one of them an admin: `npm run make-admin -- asha@example.com`.
 
-**Google login and payments** need your own keys in `backend/.env`. Without them the rest of the app works, and those two buttons say that they aren't set up.
+**Google login and payments** need your own keys in `backend/.env`, or in Render for the live site. Without them the rest of the app works, and those two buttons say that they aren't set up.
 
 - Google Cloud Console → OAuth client (web) with the redirect address `http://localhost:3000/api/auth/google/callback`
 - Razorpay dashboard in **test mode** → API keys. Turn on automatic capture. Keys that don't start with `rzp_test_` are refused.
@@ -49,7 +49,7 @@ All API routes are in [LLD.md](LLD.md), section 18.
 
 ```bash
 cd backend
-npm test             # 44 tests against a real MongoDB (its own test database)
+npm test             # 46 tests against a real MongoDB (its own test database)
 npm run explain      # the browse query with and without the index
 ```
 

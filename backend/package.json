@@ -14,7 +14,7 @@
     "explain": "node scripts/explain.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "license": "MIT",
   "dependencies": {

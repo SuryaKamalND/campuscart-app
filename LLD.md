@@ -20,7 +20,7 @@ campuscart/
 │   ├── .env.example
 │   ├── package.json
 │   ├── scripts/                     # makeAdmin.js, seed.js, explain.js
-│   ├── tests/                       # auth, listings, orders, realtime (real MongoDB, fake Razorpay and Google)
+│   ├── tests/                       # config, auth, listings, orders, realtime (real MongoDB, fake Razorpay and Google)
 │   └── src/
 │       ├── server.js                # http + Socket.IO + graceful shutdown
 │       ├── app.js                   # middleware order, routes
@@ -51,6 +51,7 @@ campuscart/
     ├── .env.example
     ├── next.config.mjs              # forwards /api/*, security headers
     ├── package.json
+    ├── vercel.json                  # runs the pages in Singapore, near the backend
     └── src/
         ├── app/
         │   ├── layout.jsx  globals.css  not-found.jsx  error.jsx
@@ -79,8 +80,8 @@ MONGO_URI=mongodb://127.0.0.1:27018/campuscart
 JWT_SECRET=
 CLIENT_ORIGIN=http://localhost:3000
 
-# Optional on your computer: without them, Google login and Buy are switched off.
-# All of them are required in production.
+# Optional: without them, Google login and Buy are switched off, also on the live site.
+# Fill in all keys of a feature or none.
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 RAZORPAY_KEY_ID=
@@ -94,7 +95,7 @@ API_URL=http://127.0.0.1:4000
 NEXT_PUBLIC_SOCKET_URL=http://localhost:4000
 ```
 
-`config/env.js` checks everything at startup: required values exist, `JWT_SECRET` is long enough, and the Razorpay key begins with `rzp_test_`. On your own computer the Google and Razorpay values may be empty; then those two features answer that they aren't set up. With `NODE_ENV=production` they are required.
+`config/env.js` checks everything at startup: required values exist, `JWT_SECRET` is long enough, and the Razorpay key begins with `rzp_test_`. The Google and Razorpay values may be empty; then those two features answer that they aren't set up, and the rest works. Filling in only some keys of a feature stops the server, because that is always a mistake.
 
 ## 3. Models
 
@@ -846,7 +847,12 @@ There is no `loading.jsx` on purpose. With it, Next.js starts sending the page b
 
 ```js
 // CONCEPT: Frontend deployment
-if (!process.env.API_URL) throw new Error('API_URL is missing. See .env.example');
+// A wrong address stops the build here instead of breaking the live site.
+for (const name of ['API_URL', 'NEXT_PUBLIC_SOCKET_URL']) {
+  if (!/^https?:\/\/[^/\s]+$/.test(process.env[name] ?? '')) {
+    throw new Error(`${name} must look like https://example.com, without a slash at the end. See .env.example`);
+  }
+}
 
 export default {
   poweredByHeader: false,
@@ -887,11 +893,16 @@ export default {
 ## 16. Responsive CSS
 
 ```css
-.grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 640px)  { .grid { gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
-                             .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* components/ListingCard.module.css */
+/* minmax(0, 1fr): a long title can't push its column wider than the screen, plain 1fr would allow it */
+.grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .grid { gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* aspect-ratio keeps the space free, so the page doesn't jump when photos load */
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #eee; margin-bottom: .5rem; }
+
+/* app/page.module.css: the filter sidebar on wide screens */
+@media (min-width: 1024px) { .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space); } }
 ```
 
 - Colors, spacing and corner radius are CSS variables in `globals.css`.
@@ -1006,6 +1017,7 @@ services:
     name: campuscart-api
     runtime: node
     plan: free
+    region: singapore
     rootDir: backend
     buildCommand: npm ci
     startCommand: node src/server.js
@@ -1017,24 +1029,23 @@ services:
         generateValue: true
       - { key: MONGO_URI, sync: false }          # typed into Render, never committed
       - { key: CLIENT_ORIGIN, sync: false }
-      - { key: GOOGLE_CLIENT_ID, sync: false }
-      - { key: GOOGLE_CLIENT_SECRET, sync: false }
-      - { key: RAZORPAY_KEY_ID, sync: false }
-      - { key: RAZORPAY_KEY_SECRET, sync: false }
-      - { key: RAZORPAY_WEBHOOK_SECRET, sync: false }
+      # Optional, added by hand in Render: the GOOGLE_ and RAZORPAY_ keys from backend/.env.example
 ```
 
 ### Order of steps
 
-1. Atlas: create the database and its user.
-2. Render: deploy the backend, open `/api/health`.
-3. Vercel: root folder `frontend`, set `API_URL` and `NEXT_PUBLIC_SOCKET_URL`, deploy.
-4. Render: set `CLIENT_ORIGIN` to the Vercel address and redeploy.
-5. Google Cloud: add `https://<frontend>/api/auth/google/callback`.
-6. Razorpay (test mode): add the webhook `https://<backend>/api/webhooks/razorpay` for `payment.captured`.
-7. Run test cases 1–26 on the live site.
+1. **Atlas:** create a free cluster in Singapore, a database user with a generated password, and the network access entry `0.0.0.0/0` (HLD section 13 explains why). Copy the connection string and put `campuscart` between the last `/` and the `?`.
+2. **Render:** New → Blueprint → this repository. Enter `MONGO_URI`, and `http://localhost:3000` as `CLIENT_ORIGIN` for now. Open `https://<backend>/api/health`; it should answer `{"status":"ok","db":true}`.
+3. **Vercel:** import this repository with the root folder `frontend`. Set `API_URL` and `NEXT_PUBLIC_SOCKET_URL`, both to `https://<backend>`, and deploy.
+4. **Render:** change `CLIENT_ORIGIN` to `https://<frontend>`. Until then live updates are refused, because the socket checks the origin.
+5. **Demo data, optional:** run `npm run seed` in `backend/` with `MONGO_URI` set to the Atlas address. For a database on the internet it prints a random password.
+6. **Google login, optional:** add both `GOOGLE_` keys in Render, and `https://<frontend>/api/auth/google/callback` in the Google Cloud console.
+7. **Payments, optional:** add the three `RAZORPAY_` keys (test mode) in Render, and the webhook `https://<backend>/api/webhooks/razorpay` for `payment.captured`.
+8. Go through the test checklist on the live site.
 
-`NEXT_PUBLIC_` values are fixed when the site is **built**. Changing one needs a new deploy.
+Both hosts deploy again on every push to `main`. `package.json` pins Node 24, because an open range such as `>=22` would jump to each new major version by itself.
+
+`NEXT_PUBLIC_` values are fixed when the site is **built**. Changing one needs a new deploy. `next.config.mjs` stops the build when an address is missing or badly written.
 
 ### Graceful shutdown (`server.js`)
 
@@ -1070,6 +1081,7 @@ On `SIGTERM`: `io.close()` (this also closes the HTTP server), then `mongoose.di
 | 24 | Turn Wi-Fi off, receive a message, turn it on | Missed message appears, no duplicates |
 | 25 | `npm run explain` | Browse query uses `IXSCAN` |
 | 26 | Every page at 360, 768 and 1280 px | No sideways scrolling |
+| 27 | Start with only one of the two Google keys | The server refuses to start and names the missing key |
 
 ## 21. Build Order
 
@@ -1096,16 +1108,16 @@ On `SIGTERM`: `io.close()` (this also closes the HTTP server), then `mongoose.di
 | Role-based checks | `requireRole.js`, admin routes, ownership query | 401 vs. 403, role vs. ownership, why hiding buttons isn't enough |
 | OAuth | `google.js`, `googleLoginService.js` | Code flow, `state`, PKCE, ID token checks, account linking |
 | Input sanitization | `schemas/`, `cleanText.js`, tests 3, 4, 13 | NoSQL injection, XSS, validate vs. sanitize vs. escape, extra fields |
-| Frontend deployment | Live site, `next.config.mjs` | Build step, environment variables, `/api` forwarding, public variables |
-| Backend deployment | `render.yaml`, `server.js`, `/api/health` | `PORT`, secrets, health check, graceful shutdown, why not serverless |
+| Form validation | `schemas.js`, `useForm.js`, `SellForm.jsx` | When each check runs, showing backend errors, accessibility, why the backend repeats it |
+| File upload | `upload.js`, `detectImageType.js`, `imageService.js` | Multipart, limits, checking real type, GridFS, safe headers |
 
 ### Viva 3
 
 | Concept | Show this | Be ready to explain |
 |---|---|---|
-| Form validation | `schemas.js`, `useForm.js`, `SellForm.jsx` | When each check runs, showing backend errors, accessibility, why the backend repeats it |
+| Frontend deployment | `next.config.mjs`, `vercel.json`, live site | Build step, environment variables, `/api` forwarding, public variables |
 | Responsive layout | `*.module.css`, `globals.css` | Mobile first, grid, breakpoints, `aspect-ratio`, `minmax(0, 1fr)` |
-| File upload | `upload.js`, `detectImageType.js`, `imageService.js` | Multipart, limits, checking real type, GridFS, safe headers |
+| Backend deployment | `render.yaml`, `server.js`, `config/env.js`, `/api/health` | `PORT`, secrets, health check, graceful shutdown, why not serverless |
 | Embedding vs referencing | `models/` | The table in HLD section 8, 16 MB limit, snapshot, copied last message |
 | Aggregation | `statsService.js` | Each stage, `$match` first, `$facet`, `$lookup` after `$limit` |
 | Mongo indexing | `models/`, `scripts/explain.js` | ESR, compound prefix, text index, reading `explain()`, cost on writes |

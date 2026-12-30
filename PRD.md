@@ -112,7 +112,7 @@ Admins are created only by a script. There is no API that can make someone an ad
 | Layer | Choice |
 |---|---|
 | Frontend | Next.js (App Router, JavaScript), CSS Modules |
-| Backend | Node.js 22, Express 5 |
+| Backend | Node.js 24, Express 5 |
 | Real-time | Socket.IO using the WebSocket transport |
 | Database | MongoDB with Mongoose |
 | Photo storage | MongoDB GridFS |
@@ -187,8 +187,8 @@ Next.js on Vercel ── forwards /api/* ──►  Express + Socket.IO on Rende
 | Role-based authorization checks | `backend/src/middleware/requireRole.js`, ownership checks in services |
 | OAuth / 3rd-party login | `backend/src/auth/google.js`, `backend/src/services/googleLoginService.js` |
 | Input sanitization & injection awareness | `backend/src/schemas/`, `backend/src/utils/cleanText.js`, `escapeRegex.js` |
-| Frontend deployment | Vercel project, `frontend/next.config.mjs` |
-| Backend deployment | `render.yaml`, `backend/src/server.js` |
+| Frontend deployment | `frontend/next.config.mjs`, `frontend/vercel.json` |
+| Backend deployment | `render.yaml`, `backend/src/server.js`, `backend/src/config/env.js` |
 | Form validation | `frontend/src/lib/schemas.js`, `useForm.js`, `SellForm.jsx` |
 | Responsive layout & styling | `frontend/src/app/globals.css`, `*.module.css` |
 | File upload handling | `backend/src/middleware/upload.js`, `backend/src/services/imageService.js` |
@@ -235,8 +235,8 @@ Next.js on Vercel ── forwards /api/* ──►  Express + Socket.IO on Rende
 | `MONGO_URI` | Atlas connection string |
 | `JWT_SECRET` | At least 32 random bytes |
 | `CLIENT_ORIGIN` | Frontend address, used for the socket origin check and redirects |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | OAuth credentials |
-| `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | **Test** keys. The server refuses to start if the id doesn't begin with `rzp_test_`. |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | OAuth credentials. Optional: without them Google login is off. |
+| `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | **Test** keys. Optional: without them Buy is off. The server refuses to start if the id doesn't begin with `rzp_test_`. |
 | `RAZORPAY_WEBHOOK_SECRET` | Checks webhook signatures |
 
 ### Frontend (Vercel)
@@ -286,17 +286,17 @@ Next.js on Vercel ── forwards /api/* ──►  Express + Socket.IO on Rende
 | Role-based authorization checks | 0.2 | Auth & Security |
 | OAuth / 3rd-party login | 0.2 | Auth & Security |
 | Input sanitization & injection awareness | 0.2 | Auth & Security |
-| Frontend deployment | 0.2 | Frontend |
-| Backend deployment | 0.2 | Backend & System Design |
+| Form validation | 0.2 | Frontend |
+| File upload handling | 0.2 | Backend & System Design |
 | **Total** | **2.9** | |
 
 ### Viva 3 (6 concepts, same repository)
 
 | Concept | Pts | Category |
 |---|---|---|
-| Form validation | 0.2 | Frontend |
+| Frontend deployment | 0.2 | Frontend |
 | Responsive layout & styling competence | 0.2 | Frontend |
-| File upload handling | 0.2 | Backend & System Design |
+| Backend deployment | 0.2 | Backend & System Design |
 | Embedding vs referencing relationships | 0.2 | NoSQL (Mongo) |
 | Aggregation pipelines | 0.2 | NoSQL (Mongo) |
 | Indexing for query performance (Mongo) | 0.2 | NoSQL (Mongo) |

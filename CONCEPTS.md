@@ -14,8 +14,8 @@ This repo is used for two vivas. All 25 required concepts are already cleared, s
 | Role-based authorization checks | Auth & Security | 0.2 | `backend/src/middleware/requireRole.js`, `backend/src/routes/index.js` |
 | OAuth / 3rd-party login | Auth & Security | 0.2 | `backend/src/auth/google.js`, `backend/src/services/googleLoginService.js`, `backend/src/routes/auth.js` |
 | Input sanitization & injection awareness | Auth & Security | 0.2 | `backend/src/schemas/index.js`, `backend/src/utils/cleanText.js`, `escapeRegex.js` |
-| Frontend deployment | Frontend | 0.2 | `frontend/next.config.mjs`, live site on Vercel |
-| Backend deployment | Backend & System Design | 0.2 | `render.yaml`, `backend/src/server.js`, live API on Render |
+| Form validation | Frontend | 0.2 | `frontend/src/lib/schemas.js`, `useForm.js`, `frontend/src/components/SellForm.jsx` |
+| File upload handling | Backend & System Design | 0.2 | `backend/src/middleware/upload.js`, `backend/src/services/imageService.js`, `backend/src/utils/detectImageType.js` |
 
 **Total: 2.9** (11.6 → 14.5)
 
@@ -23,12 +23,14 @@ This repo is used for two vivas. All 25 required concepts are already cleared, s
 
 | Concept | Category | Points | Where it lives |
 |---|---|---|---|
-| Form validation | Frontend | 0.2 | `frontend/src/lib/schemas.js`, `useForm.js`, `frontend/src/components/SellForm.jsx` |
+| Frontend deployment | Frontend | 0.2 | `frontend/next.config.mjs`, `frontend/vercel.json` |
 | Responsive layout & styling competence | Frontend | 0.2 | `frontend/src/app/globals.css`, `frontend/src/components/*.module.css` |
-| File upload handling | Backend & System Design | 0.2 | `backend/src/middleware/upload.js`, `backend/src/services/imageService.js`, `backend/src/utils/detectImageType.js` |
+| Backend deployment | Backend & System Design | 0.2 | `render.yaml`, `backend/src/server.js`, `backend/src/config/env.js`, `backend/tests/config.test.js` |
 | Embedding vs referencing relationships | NoSQL (Mongo) | 0.2 | `backend/src/models/` |
 | Aggregation pipelines | NoSQL (Mongo) | 0.2 | `backend/src/services/statsService.js` |
 | Indexing for query performance (Mongo) | NoSQL (Mongo) | 0.2 | `backend/src/models/`, `backend/scripts/explain.js` |
+
+The site is not deployed yet. The setup is written, and the steps are in [LLD.md](LLD.md), section 19.
 
 **Total: 1.2** (14.5 → 15.7, the maximum)
 

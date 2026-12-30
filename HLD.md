@@ -292,13 +292,14 @@ Mobile first: the base styles are for phones, and `min-width` media queries add 
 
 | Part | Host | Settings |
 |---|---|---|
-| Frontend | Vercel | Root folder `frontend`, environment variables, deploys on every push to `main` |
-| Backend | Render web service | `render.yaml`: root folder `backend`, `npm ci`, `node src/server.js`, health check `/api/health` |
-| Database | MongoDB Atlas | Own database user with access to one database, strong password |
+| Frontend | Vercel | Root folder `frontend`, environment variables, runs in Singapore (`vercel.json`), deploys on every push to `main` |
+| Backend | Render web service | `render.yaml`: root folder `backend`, `npm ci`, `node src/server.js`, health check `/api/health`, Singapore |
+| Database | MongoDB Atlas | Free cluster in Singapore, its own database user with a generated password |
 
 - Render was chosen because it runs a normal long-lived Node process, which WebSockets need. Serverless functions stop after each request.
 - The backend listens on `0.0.0.0:$PORT`. On `SIGTERM` it stops accepting requests and closes sockets and the database before exiting.
-- The Google callback address and Razorpay webhook address must be registered for the live site.
+- Google login and payments are optional. Without their keys they answer that they aren't set up, and the rest of the site works. With keys, the Google callback address and Razorpay webhook address must be registered for the live site.
+- All three parts are in the same region. One page needs several requests between them, so distance would add up.
 - Render's free plan has no fixed outgoing address that belongs only to this app, so Atlas has to accept connections from anywhere. The database password is therefore the real protection and is stored only in Render.
 - Rollback: both hosts can restore an earlier deploy.
 
