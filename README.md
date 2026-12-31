@@ -4,6 +4,8 @@ Students sell used books, electronics and cycles to other students. Pages come r
 
 **Stack:** Next.js 16 and React 19 · Express 5 · MongoDB with Mongoose · Socket.IO · Razorpay (test mode) · Google login · Zod · Vitest and Supertest
 
+**Live site:** https://campuscart-app-psi.vercel.app (the free backend sleeps when nobody uses it, so the first visit can take about a minute)
+
 Docs: [PRD.md](PRD.md) · [HLD.md](HLD.md) · [LLD.md](LLD.md) · [CONCEPTS.md](CONCEPTS.md)
 
 ## Run it
@@ -58,5 +60,7 @@ The tests replace only the calls to Google's and Razorpay's servers. Signature c
 The browse query on 20,000 generated items reads 25 documents with the index and 20,000 without.
 
 ## Deploy
+
+The frontend runs on Vercel at https://campuscart-app-psi.vercel.app, the backend on Render at https://campuscart-api-zt6p.onrender.com ([health check](https://campuscart-api-zt6p.onrender.com/api/health)), and the database on MongoDB Atlas. Google login and payments are switched off on the live site, because their keys are not set there.
 
 The steps for MongoDB Atlas, Render (`render.yaml`) and Vercel are in [LLD.md](LLD.md), section 19.

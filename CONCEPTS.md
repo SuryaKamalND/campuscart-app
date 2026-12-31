@@ -30,7 +30,7 @@ This repo is used for two vivas. All 25 required concepts are already cleared, s
 | Aggregation pipelines | NoSQL (Mongo) | 0.2 | `backend/src/services/statsService.js` |
 | Indexing for query performance (Mongo) | NoSQL (Mongo) | 0.2 | `backend/src/models/`, `backend/scripts/explain.js` |
 
-The site is not deployed yet. The setup is written, and the steps are in [LLD.md](LLD.md), section 19.
+The site is deployed: frontend https://campuscart-app-psi.vercel.app, backend https://campuscart-api-zt6p.onrender.com/api/health. The setup and the steps are in [LLD.md](LLD.md), section 19.
 
 **Total: 1.2** (14.5 → 15.7, the maximum)
 
